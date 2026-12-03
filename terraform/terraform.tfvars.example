@@ -1,0 +1,8 @@
+render_api_key = "REPLACE_LOCALLY"
+render_owner_id = "usr-REPLACE"
+django_secret_key = "REPLACE_WITH_RANDOM_SECRET"
+ghcr_image = "ghcr.io/juliamaxx/personalfinancetracker"
+image_tag = "lab-v1"
+# For private GHCR images, supply a Render registry credential ID:
+# registry_credential_id = "REPLACE"
+# Defaults provision paid resources. Check Render pricing before applying.

@@ -4,3 +4,13 @@ __pycache__/
 *.pyc
 *.pyo
 db.sqlite3
+# Lab secrets and execution artifacts
+**/.terraform/
+**/*.tfvars
+**/*.tfstate*
+**/*.tfplan
+**/crash.log
+**/secret.env
+**/rendered/
+**/__pycache__/
+output/

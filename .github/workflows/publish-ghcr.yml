@@ -1,0 +1,23 @@
+name: Publish lab image to GHCR
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compute lowercase image reference
+        run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
+      - name: Log in to GHCR
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+      - name: Build and push
+        run: |
+          docker build --label "org.opencontainers.image.source=https://github.com/${GITHUB_REPOSITORY}" -t "$IMAGE:lab-v1" -t "$IMAGE:sha-${GITHUB_SHA}" personal_finance_tracker
+          docker push "$IMAGE:lab-v1"
+          docker push "$IMAGE:sha-${GITHUB_SHA}"
+          echo "Image: $IMAGE:sha-${GITHUB_SHA}" >> "$GITHUB_STEP_SUMMARY"

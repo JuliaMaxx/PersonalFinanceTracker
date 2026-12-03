@@ -1,0 +1,7 @@
+{
+  "completed": false,
+  "terraform": "Replace with actual resource IDs, in-place update plan summary and cleanup result; omit secrets.",
+  "healing": "Record old/new pod UIDs, recovery time and relevant events.",
+  "scaling": "Record replica count, Ready endpoint count and per-pod request counts.",
+  "rollout": "Record sampling interval, requests/failures, v1/v2 responses and rollout duration."
+}

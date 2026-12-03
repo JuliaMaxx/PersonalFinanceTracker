@@ -23,7 +23,11 @@ handler403 = 'finance_tracker.views.custom_403'
 handler404 = 'finance_tracker.views.custom_404'
 handler500 = 'finance_tracker.views.custom_500'
 
+from .health import live, ready
+
 urlpatterns = [
+    path("health/live/", live),
+    path("health/ready/", ready),
     path('admin/', admin.site.urls),
     path('finance_tracker/', include("finance_tracker.urls"))
 ]

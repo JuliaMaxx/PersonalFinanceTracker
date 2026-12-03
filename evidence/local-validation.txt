@@ -1,0 +1,13 @@
+Validation date: 2026-12-03
+Terraform 1.14.0: init -backend=false -input=false succeeded.
+Render provider: render-oss/render 1.9.1 installed; dependency lockfile generated.
+terraform validate: Success! The configuration is valid.
+Django manage.py check: System check identified no issues (0 silenced).
+HCL: main.tf and variables.tf parsed successfully.
+Kubernetes YAML: all five manifest files parsed successfully.
+kubectl kustomize k8s: rendered 6 objects successfully.
+Python: application source compilation passed.
+Docker build: not performed; Docker daemon unavailable.
+Terraform plan/apply/update/destroy: not performed; credentials/image unavailable.
+Kubernetes server validation/deploy/experiments: not performed; no current context.
+Existing Render app: reported by user; not inspected or changed.
