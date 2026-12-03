@@ -13,13 +13,14 @@ provider "render" {
   wait_for_deploy_completion = true
 }
 resource "render_postgres" "db" {
-  name          = "${var.project_name}-db"
+  name          = "finance-db"
   plan          = var.db_plan
   region        = var.region
   version       = "16"
-  database_name = "finance_tracker"
-  database_user = "finance_user"
-  ip_allow_list = []
+  database_name = "finance_tracker_6mw3"
+  database_user = "finance_tracker_6mw3_user"
+  # Preserve the imported database's current access settings.
+  ip_allow_list = [{ cidr_block = "0.0.0.0/0", description = "everywhere" }]
 }
 resource "render_web_service" "web" {
   name   = var.project_name
@@ -32,8 +33,10 @@ resource "render_web_service" "web" {
       registry_credential_id = var.registry_credential_id
     }
   }
-  health_check_path  = "/health/ready/"
-  pre_deploy_command = "python manage.py migrate --noinput"
+  health_check_path = "/health/ready/"
+  # Free services do not support Render pre-deploy commands.
+  pre_deploy_command = var.web_plan == "free" ? null : "python manage.py migrate --noinput"
+  start_command      = var.web_plan == "free" ? "/bin/sh /app/start-render.sh" : null
   env_vars = {
     DATABASE_URL                = { value = render_postgres.db.connection_info.internal_connection_string }
     DJANGO_SECRET_KEY           = { value = var.django_secret_key }

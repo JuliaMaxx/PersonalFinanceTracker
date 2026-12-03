@@ -26,15 +26,15 @@ variable "project_name" {
 }
 variable "region" {
   type    = string
-  default = "frankfurt"
+  default = "virginia"
 }
 variable "db_plan" {
   type    = string
-  default = "basic_256mb"
+  default = "free"
 }
 variable "web_plan" {
   type    = string
-  default = "starter"
+  default = "free"
 }
 variable "lab_version" {
   type    = string

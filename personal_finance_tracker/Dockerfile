@@ -4,7 +4,7 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
-RUN python manage.py collectstatic --noinput && useradd --uid 10001 --create-home app
+RUN sh -n start-render.sh && python manage.py collectstatic --noinput && useradd --uid 10001 --create-home app
 USER 10001
 EXPOSE 8000
 CMD ["sh", "-c", "exec gunicorn personal_finance_tracker.wsgi:application --bind 0.0.0.0:${PORT:-8000} --workers 2 --access-logfile - --graceful-timeout 25"]
